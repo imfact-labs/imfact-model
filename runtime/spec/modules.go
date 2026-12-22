@@ -8,6 +8,7 @@ import (
 	daomodule "github.com/imfact-labs/dao-model/module"
 	nmodule "github.com/imfact-labs/nft-model/module"
 	pmmodule "github.com/imfact-labs/payment-model/module"
+	sbmodule "github.com/imfact-labs/sbt-model/module"
 	smodule "github.com/imfact-labs/storage-model/module"
 	tsmodule "github.com/imfact-labs/timestamp-model/module"
 	tkmodule "github.com/imfact-labs/token-model/module"
@@ -21,6 +22,7 @@ var composedModules = []modulekit.ModelModule{
 	daomodule.Module{},
 	smodule.Module{},
 	pmmodule.Module{},
+	sbmodule.Module{},
 }
 
 var (

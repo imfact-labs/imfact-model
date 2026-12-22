@@ -11,6 +11,7 @@ import (
 	"github.com/imfact-labs/mitum2/util/logging"
 	ndigest "github.com/imfact-labs/nft-model/digest"
 	pmdigest "github.com/imfact-labs/payment-model/digest"
+	sbdigest "github.com/imfact-labs/sbt-model/digest"
 	sdigest "github.com/imfact-labs/storage-model/digest"
 	tsdigest "github.com/imfact-labs/timestamp-model/digest"
 	tdigest "github.com/imfact-labs/token-model/digest"
@@ -57,6 +58,12 @@ func ProcessDigester(ctx context.Context) (context.Context, error) {
 	if err := st.CreateIndex(pmdigest.DefaultIndexes); err != nil {
 		return ctx, err
 	}
+	if err := st.CreateIndex(daodigest.DefaultIndexes); err != nil {
+		return ctx, err
+	}
+	if err := st.CreateIndex(sbdigest.DefaultIndexes); err != nil {
+		return ctx, err
+	}
 
 	var design launch.NodeDesign
 	if err := util.LoadFromContext(ctx,
@@ -90,7 +97,7 @@ func ProcessDigester(ctx context.Context) (context.Context, error) {
 	di.PrepareFunc = []cdigest.BlockSessionPrepareFunc{
 		cdigest.PrepareCurrencies, cdigest.PrepareAccounts, cdigest.PrepareDIDRegistry,
 		daodigest.PrepareDAO, ndigest.PrepareNFTs, pmdigest.PreparePayment,
-		sdigest.PrepareStorage, tsdigest.PrepareTimeStamps, tdigest.PrepareToken,
+		sdigest.PrepareStorage, tsdigest.PrepareTimeStamps, tdigest.PrepareToken, sbdigest.PrepareSBTs,
 	}
 
 	return context.WithValue(ctx, cdigest.ContextValueDigester, di), nil

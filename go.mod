@@ -4,17 +4,14 @@ go 1.24.0
 
 toolchain go1.24.9
 
-replace github.com/imfact-labs/currency-model => ../currency-model-fix-joining-problem
-
-replace github.com/imfact-labs/mitum2 => ../mitum2-joining-problem
-
 require (
 	github.com/alecthomas/kong v1.12.1
-	github.com/imfact-labs/currency-model v0.0.10-0.20260805001855-9d9ed152aaee
+	github.com/imfact-labs/currency-model v0.0.10-0.20261204055712-2b5323d6e955
 	github.com/imfact-labs/dao-model v0.0.0-20260428050434-93da70f22c4e
-	github.com/imfact-labs/mitum2 v0.0.0-20260804075810-8ec7a55af469
+	github.com/imfact-labs/mitum2 v0.0.0-20261204055103-ecbf6a0c2998
 	github.com/imfact-labs/nft-model v0.0.0-20260616052938-adb0baed201f
 	github.com/imfact-labs/payment-model v0.0.0-20260428050349-583991bfa392
+	github.com/imfact-labs/sbt-model v0.0.0-20261222034353-a6f26c847e0c
 	github.com/imfact-labs/storage-model v0.0.0-20260428051154-a1113b128f03
 	github.com/imfact-labs/timestamp-model v0.0.0-20260428050816-ea76d8cb7218
 	github.com/imfact-labs/token-model v0.0.0-20260428044715-1b25507f8d6a

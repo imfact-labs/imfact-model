@@ -17,6 +17,7 @@ import (
 	"github.com/imfact-labs/mitum2/util/logging"
 	ncmds "github.com/imfact-labs/nft-model/cmds"
 	pmcmds "github.com/imfact-labs/payment-model/cmds"
+	sbcmds "github.com/imfact-labs/sbt-model/cmds"
 	scmds "github.com/imfact-labs/storage-model/cmds"
 	tscmds "github.com/imfact-labs/timestamp-model/cmds"
 	tcmds "github.com/imfact-labs/token-model/cmds"
@@ -46,6 +47,7 @@ var CLI struct { //nolint:govet //...
 		StorageData scmds.StorageCommand    `cmd:"" help:"data storage operation"`
 		DID         ccmds.DIDCommand        `cmd:"" help:"did operation"`
 		Payment     pmcmds.PaymentCommand   `cmd:"" help:"payment operation"`
+		SBT         sbcmds.SBTCommand       `cmd:"" help:"sbt operation"`
 	} `cmd:"" help:"create operation"`
 	Network struct {
 		Client cmds.NetworkClientCommand `cmd:"" help:"network client"`
